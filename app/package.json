@@ -1,0 +1,16 @@
+{
+  "name": "leads",
+  "version": "0.1.0",
+  "description": "Minimal leads app for AWS OIDC PoC",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "test": "node test/test.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
