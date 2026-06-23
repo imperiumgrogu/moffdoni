@@ -26,6 +26,12 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v4
 
+      - name: Install app dependencies and run tests
+        run: |
+          cd app
+          npm install
+          npm test
+
       - name: Configure AWS credentials via OIDC
         uses: aws-actions/configure-aws-credentials@v3
         with:
@@ -63,4 +69,7 @@ jobs:
         working-directory: infra/envs/${{ github.ref_name }}
         run: |
           terraform init
-          terraform apply -auto-approve
+          terraform apply -auto-approve \
+            -var="ecr_repository=${ECR_REPOSITORY}" \
+            -var="container_image=${AWS_ACCOUNT_ID}.dkr.ecr.${AWS_REGION}.amazonaws.com/${ECR_REPOSITORY}:${GITHUB_SHA::7}" \
+            -var="aws_region=${AWS_REGION}"
